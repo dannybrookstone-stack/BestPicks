@@ -1,0 +1,229 @@
+export default function SportsBettingInsightsWebsite() {
+  const featuredPicks = [
+    {
+      game: 'Knicks vs Heat',
+      market: 'Knicks -4.5',
+      edge: '+6.2%',
+      confidence: 'High',
+      note: 'Model favors New York based on recent offensive efficiency and pace mismatch.'
+    },
+    {
+      game: 'Nuggets vs Suns',
+      market: 'Over 228.5',
+      edge: '+4.8%',
+      confidence: 'Medium',
+      note: 'Both teams project above market total with strong half-court shot creation.'
+    },
+    {
+      game: 'Yankees vs Red Sox',
+      market: 'Yankees ML',
+      edge: '+5.4%',
+      confidence: 'High',
+      note: 'Pitching and bullpen rating create a favorable price gap versus market.'
+    }
+  ];
+
+  const stats = [
+    { label: 'Tracked Bets', value: '1,248' },
+    { label: 'Win Rate', value: '56.3%' },
+    { label: 'Average Edge', value: '4.9%' },
+    { label: 'Sports Covered', value: 'NBA · MLB · NFL' }
+  ];
+
+  const process = [
+    {
+      title: '1. Pull the data',
+      text: 'Game lines, recent form, matchup trends, injuries, and market movement are aggregated into one simplified dashboard.'
+    },
+    {
+      title: '2. Find pricing gaps',
+      text: 'The model compares projected outcomes to sportsbook numbers to identify where the implied probability looks off.'
+    },
+    {
+      title: '3. Filter for quality',
+      text: 'Only the strongest edges make the board, with confidence levels and short explanations for each play.'
+    }
+  ];
+
+  const articles = [
+    {
+      title: 'How to Read Betting Value Without Overcomplicating It',
+      description: 'A beginner-friendly guide to understanding implied odds, fair value, and why edge matters more than hot streaks.'
+    },
+    {
+      title: 'Why Closing Line Value Matters',
+      description: 'See why beating the closing line is one of the clearest signs of a sharp process over time.'
+    },
+    {
+      title: 'Building a Repeatable Betting Model',
+      description: 'An overview of how data, variance, and bankroll discipline work together in a sustainable strategy.'
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-white">
+      <section className="relative overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-cyan-400/10 to-blue-500/10" />
+        <div className="relative mx-auto max-w-7xl px-6 py-20 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <div className="mb-4 inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1 text-sm text-emerald-300">
+                Data-driven betting insights for smarter decisions
+              </div>
+              <h1 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-6xl">
+                Sports betting insights built around value, not hype.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
+                Track model picks, market edges, performance metrics, and educational breakdowns in one clean platform built for bettors who want a sharper process.
+              </p>
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+                <button className="rounded-2xl bg-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:scale-[1.02]">
+                  View Today’s Insights
+                </button>
+                <button className="rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">
+                  See Model Performance
+                </button>
+              </div>
+              <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+                    <div className="text-2xl font-bold">{stat.value}</div>
+                    <div className="mt-1 text-sm text-slate-400">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-2xl backdrop-blur-xl">
+              <div className="mb-4 flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-slate-400">Live board</p>
+                  <h2 className="text-2xl font-semibold">Featured Edges</h2>
+                </div>
+                <div className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-300">
+                  Updated Daily
+                </div>
+              </div>
+              <div className="space-y-4">
+                {featuredPicks.map((pick) => (
+                  <div key={pick.game} className="rounded-2xl border border-white/10 bg-slate-900/80 p-4">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <h3 className="text-lg font-semibold">{pick.game}</h3>
+                        <p className="text-sm text-slate-400">{pick.market}</p>
+                      </div>
+                      <div className="flex gap-2">
+                        <span className="rounded-full bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-300">
+                          Edge {pick.edge}
+                        </span>
+                        <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/90">
+                          {pick.confidence}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-sm leading-6 text-slate-300">{pick.note}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="grid gap-6 md:grid-cols-3">
+          {process.map((item) => (
+            <div key={item.title} className="rounded-[24px] border border-white/10 bg-white/5 p-6 shadow-xl">
+              <h3 className="text-xl font-semibold">{item.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-300">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-white/10 bg-slate-900/70">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-sm uppercase tracking-[0.18em] text-emerald-300">Insights hub</p>
+              <h2 className="mt-2 text-3xl font-bold">Learn the process behind the picks</h2>
+            </div>
+            <p className="max-w-2xl text-sm leading-6 text-slate-400">
+              Strong betting content is not just about posting plays. It is about helping users understand line value, projection logic, variance, and bankroll strategy.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {articles.map((article) => (
+              <article key={article.title} className="rounded-[24px] border border-white/10 bg-white/5 p-6 transition hover:-translate-y-1 hover:bg-white/[0.07]">
+                <h3 className="text-xl font-semibold leading-7">{article.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-slate-300">{article.description}</p>
+                <button className="mt-5 text-sm font-medium text-emerald-300">Read more →</button>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[28px] border border-white/10 bg-white/5 p-8">
+            <p className="text-sm uppercase tracking-[0.18em] text-cyan-300">Performance</p>
+            <h2 className="mt-3 text-3xl font-bold">A brand bettors can actually trust</h2>
+            <p className="mt-4 max-w-2xl text-slate-300 leading-7">
+              This layout is built to support transparency. Showcase tracked results, explain methodology clearly, and separate educational content from premium offerings so the site feels credible instead of gimmicky.
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-5">
+                <div className="text-sm text-slate-400">30-Day ROI</div>
+                <div className="mt-2 text-3xl font-bold">+12.4%</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-5">
+                <div className="text-sm text-slate-400">CLV Rate</div>
+                <div className="mt-2 text-3xl font-bold">61%</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-[28px] border border-emerald-400/20 bg-gradient-to-br from-emerald-400/10 to-cyan-400/10 p-8">
+            <p className="text-sm uppercase tracking-[0.18em] text-emerald-300">Join the list</p>
+            <h2 className="mt-3 text-3xl font-bold">Get weekly betting insight emails</h2>
+            <p className="mt-4 text-sm leading-6 text-slate-200">
+              Share model notes, top edges, market movement recaps, and educational content that can later become a paid membership or premium Discord funnel.
+            </p>
+            <div className="mt-6 space-y-3">
+              <input
+                type="text"
+                placeholder="Your name"
+                className="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none ring-0"
+              />
+              <input
+                type="email"
+                placeholder="Your email"
+                className="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none ring-0"
+              />
+              <button className="w-full rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-slate-950 transition hover:scale-[1.01]">
+                Subscribe Free
+              </button>
+            </div>
+            <p className="mt-3 text-xs text-slate-300/80">
+              For entertainment and informational purposes only. Users should always bet responsibly.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-white/10 bg-slate-950/90">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-slate-400 md:flex-row md:items-center md:justify-between lg:px-8">
+          <div>
+            <span className="font-semibold text-white">SharpSight</span> — Sports Betting Insights
+          </div>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-white">Performance</a>
+            <a href="#" className="hover:text-white">Articles</a>
+            <a href="#" className="hover:text-white">Contact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
